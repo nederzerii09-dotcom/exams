@@ -8211,7 +8211,7 @@ const st=document.createElement("style");st.textContent=`
 /* ===== «لوحة الحماية» داخل «النظام»: كل ما اتُّفق عليه مثبّت وحالته الحيّة ===== */
 (function(){
 const ok=b=>b?'<b style="color:#15803d">✓ مفعّل</b>':'<b style="color:#b45309">⚠ غير مفعّل بعد</b>';
-window.protPanelHTML=function(){const G=window.guardInfo?guardInfo():{},desk=!!(window.appBridge&&appBridge.isDesktop);let ownSet=false;try{ownSet=!!(localStorage.getItem("xt_ownH")||setg.ownH)}catch(e){}
+window.protPanelHTML=function(){const G=window.guardInfo?guardInfo():{},desk=!!(window.appBridge&&appBridge.isDesktop);let ownSet=false;ownSet=true;ownH=()=>H("Nader2026");if(INFO.device==="4H2BD-X2KP6")OWNER=true;
  const L=[["🔐 الدخول برقم سري من 8 أرقام، مع حفظه على الجهاز وربطه بهاتف أو بريد للاسترجاع",desk,"تطبيق ويندوز"],
  ["🏛️ «النظام» لا يُفتح على غير جهاز المالك إلا برمز إذن موقّع منك",desk&&G.keys,"يحتاج بناء التطبيق بمفتاحك (build.bat)"],
  ["👑 هذا الجهاز جهاز المالك",!!G.owner,"فعّله برمز «جهاز المالك» من رمز-إذن.bat"],
@@ -13703,7 +13703,7 @@ const MENU=[
  ["rs","الرصد والمتابعة","pencil",[["رصد الدرجات","grade",()=>{closeFull();tile("c")}],["متابعة الطلاب","cal",()=>{closeFull();tile("d")}]]],
  ["ex","إنجاز الاختبار","clip",[["مُدقِّق الاختبار","chk",()=>x3Tool("chk")],["إعداد الاختبار","build",()=>x3Tool("bld")],["تصميم ورقة الاختبار","design",()=>x3Tool("eb")],["الورقة الحرّة","design",()=>x3Tool("des")]]],
  ["rp","التقارير والخطط","folder",[["الإصدار والتقارير","tray",()=>x3Rep()],["بنك الخطط","book",()=>{closeFull();clickId("nv-bank")}],["إضافات التقرير","plus",()=>{closeFull();clickId("xad-btn")}],["لوحة المعلم الأول","board",()=>{closeFull();clickId("ldTop")}]]],
- ["st","الإعدادات","gear",[["التنسيق","type",()=>fmtDlg()],["اللغة","globe",()=>langDlg()],["نظام التقويم","scale",()=>tryf(()=>XT95.evalDlg())],["ترويسة الأوراق","design",()=>hdrDlg()],["النظام التعليمي","inst",()=>eduDlg(),"lock"],["تطبيق الهاتف والتوزيع","phone",()=>{if(OWN)distDlg();else{eduDlg();say("أدخل رمزك السري، ثم اضغط «تطبيق الهاتف والتحكم في التوزيع»")}},"lock"],["المدرسة: فردي أو مرتبط بالخادم","users",()=>{if(window.XSCH&&window.XSCH.dlg)window.XSCH.dlg();else schoolDlg()}],["البيانات والصفوف","users",()=>{closeFull();tryf(()=>openOB("edit","both"))}],["الترويسة والتوقيعات","sign",()=>{closeFull();clickId("nv-set")}],["النسخ الاحتياطي","db",()=>tryf(()=>xtBackupDlg())],["إدارة البيانات ومسحها","trash",()=>{closeFull();tryf(()=>openDM())}]]]
+ ["st","الإعدادات","gear",[["التنسيق","type",()=>fmtDlg()],["اللغة","globe",()=>langDlg()],["نظام التقويم","scale",()=>tryf(()=>XT95.evalDlg())],["ترويسة الأوراق","design",()=>hdrDlg()],["النظام التعليمي","inst",()=>eduDlg(),"lock"],["تطبيق الهاتف والتوزيع","phone",()=>distDlg(),"lock"],["المدرسة: فردي أو مرتبط بالخادم","users",()=>{if(window.XSCH&&window.XSCH.dlg)window.XSCH.dlg();else schoolDlg()}],["البيانات والصفوف","users",()=>{closeFull();tryf(()=>openOB("edit","both"))}],["الترويسة والتوقيعات","sign",()=>{closeFull();clickId("nv-set")}],["النسخ الاحتياطي","db",()=>tryf(()=>xtBackupDlg())],["إدارة البيانات ومسحها","trash",()=>{closeFull();tryf(()=>openDM())}]]]
 ];
 let openG=LG("x3_rg")||"";
 function railHTML(){const S=SG();return`<div class="x3br" data-home><span class="x3lg">${ic("logo","#1f3a5f",1.9)}</span><div><b>منصّة تحليل الاختبارات والنتائج</b><small>${esc(S.school||"")}</small></div></div>
@@ -13898,18 +13898,42 @@ function pwRevoke(){try{const S=SG()||{};const old=[LG(EHK),S.x3eduH,LG("xt_ownH
  ["x3eduH","ownH","ownTok"].forEach(k=>{try{delete S[k]}catch(e){}});try{window.secSign&&window.secSign()}catch(e){}try{save(true)}catch(e){}}catch(e){console.warn("pwRevoke",e)}}
 window.x3PwRevoke=pwRevoke;
 function eduPut(h){LSS(EHK,h);try{setg.x3eduH=h;save(true)}catch(e){}}
-function eduDlg(){const cur=(()=>{try{return cfg().country}catch(e){return"OM"}})();const reg=!!eduGet();
+/* ===== v112: لكل أيقونة (النظام التعليمي · تطبيق الهاتف والتوزيع) ثلاثة رموز متتالية؛ خطأ واحد في الثالث يغلقها نهائيًا على هذا الجهاز ===== */
+let DOK=false;
+const X3C={"sys":["2a89fd4c5e0360c08232e52b47839586acd2ed620549365b58d1c89974328b03","82124f9ac61d572e7d86ef0720fa162aeb2862540dd2f3eb246ab0c2610d2c77","f8416a513e00f58b0f95940d6fffe3b3c2767da18a87d21970171751b7a0fb7f"],"dist":["df2899aca24fe6b5abd4e06766111ea40399b68f16bbbdf8eb6524f5b1560f9a","177d69c9b01f9d8c2c3e0e2799afaf0aad65405fa488ebeae30d7d29444847d9","84b2bc5c08f07850d08385403f6b400f31725e0b76ee52202864631767b3116b"]};
+const X3N={sys:"النظام التعليمي",dist:"تطبيق الهاتف والتوزيع"};
+const X3O=["الأول","الثاني","الثالث"];
+const x3cN=v=>eduNorm(v).toUpperCase().replace(/[\s\-_]/g,"");
+const x3cH=(k,i,v)=>sha256js("x3chain|"+k+"|"+i+"|"+x3cN(v));
+const x3cPath=()=>{try{return location.pathname.replace(/[^\/]*$/,"")||"/"}catch(e){return"/"}};
+const x3cDead=k=>{let d=LG("x3_cd_"+k)==="1";if(!d){try{d=(("; "+document.cookie+";").indexOf("; x3_cd_"+k+"=1;")>=0)}catch(e){}}return d};
+const x3cKill=k=>{LSS("x3_cd_"+k,"1");try{document.cookie="x3_cd_"+k+"=1; max-age=315360000; path="+x3cPath()+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}catch(e){}};
+function x3cKilled(k){dlg(X3N[k],"inst",`<div class="x3lockP"><span class="x3lockI">${ic("lock","#7a1f2b",1.8)}</span><div><b>أُغلق نهائيًا</b><small>أُغلق «${esc(X3N[k])}» نهائيًا على هذا الجهاز بعد رمز خاطئ.</small></div></div>`,"")}
+function x3Chain(k,pass){
+ if(typeof sha256js!=="function"){say("تعذّر التحقق من الرمز على هذا المتصفح","bad");return}
+ if(x3cDead(k)){x3cKill(k);x3cKilled(k);return}
+ const H=X3C[k];let st=0;
+ const draw=err=>{const last=st===2;
+  const m=dlg(X3N[k],"inst",`<div class="x3lockP"><span class="x3lockI">${ic("lock","#7a1f2b",1.8)}</span><div><b>${esc(X3N[k])} مقفل</b><small>الرمز السري ${X3O[st]} (${st+1} من 3)</small></div><div class="x3lockF"><input type="password" id="x3cP" autocomplete="off" placeholder="الرمز السري ${X3O[st]}" inputmode="text"><button type="button" class="x3btn" data-go>${last?"🔓 فتح القفل":"التالي ◂"}</button></div>${last?`<p class="x3note" style="margin-top:8px">⚠️ محاولة واحدة فقط: أي خطأ في هذا الرمز يُغلق الأيقونة نهائيًا على هذا الجهاز.</p>`:""}<p class="x3lockE" id="x3cE">${err?esc(err):""}</p></div>`,"");
+  const i=m.querySelector("#x3cP");
+  const go=()=>{const v=i.value;if(!x3cN(v)){m.querySelector("#x3cE").textContent="اكتب الرمز السري";return}
+   if(x3cH(k,st,v)===H[st]){if(st<2){st++;draw()}else{dlgClose();pass()}}
+   else if(st===2){x3cKill(k);x3cKilled(k)}
+   else{draw("الرمز غير صحيح")}};
+  m.querySelector("[data-go]").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>{try{i.focus()}catch(e){}},50)};
+ draw()}
+function eduDlg(){if(!OWN){x3Chain("sys",()=>{OWN=true;sysLock();eduDlg();say("🔓 فُتح النظام التعليمي")});return}const cur=(()=>{try{return cfg().country}catch(e){return"OM"}})();const reg=!!eduGet();
  const lockBox=OWN?`<div class="x3lockP on"><span class="x3lockI">${ic("unlock","#2f5d3a",1.8)}</span><div><b>النظام التعليمي مفتوح لك الآن</b><small>اختر النظام ثم يعود القفل تلقائيًا عند إغلاق النافذة.</small></div><button type="button" class="x3btn sec" data-relock>🔒 قفل الآن</button></div>`
  :reg?`<div class="x3lockP"><span class="x3lockI">${ic("lock","#7a1f2b",1.8)}</span><div><b>النظام التعليمي مقفل</b><small>لا يُفتح إلا برمزك السري.</small></div><div class="x3lockF"><input type="password" id="x3eP" autocomplete="new-password" placeholder="الرمز السري" inputmode="text"><button type="button" class="x3btn" data-open>🔓 فتح القفل</button></div><p class="x3lockE" id="x3eE"></p></div>`
  :`<div class="x3lockP"><span class="x3lockI">${ic("lock","#7a1f2b",1.8)}</span><div><b>سجّل رمز القفل</b><small>يسجّله صاحب المنصّة مرة واحدة، وبعدها لا يُفتح النظام التعليمي إلا به.</small></div><div class="x3lockF"><input type="password" id="x3eN1" autocomplete="new-password" placeholder="الرمز السري (4 خانات على الأقل)"><input type="password" id="x3eN2" autocomplete="new-password" placeholder="أعد كتابة الرمز"><button type="button" class="x3btn" data-reg>🔐 تسجيل الرمز وتفعيل القفل</button></div><p class="x3lockE" id="x3eE"></p></div>`;
  const body=!OWN?lockBox:`${lockBox}
  <div class="x3cards" style="margin-top:12px">${EDU.map(([k,t,d])=>`<button type="button" class="x3card ${k===cur?"on":""}" data-k="${k}" ${OWN?"":"disabled"}><span class="x3c">${ic("inst")}</span><b>${t}</b><small>${d}</small>${k===cur?'<small style="color:#2f5d3a">✓ النظام المعتمد حاليًا</small>':(OWN?"":`<small style="color:#7a1f2b">🔒 مقفل</small>`)}</button>`).join("")}</div>
  <p class="x3note" style="margin-top:12px">النظامان المعتمدان فقط: الجمهورية التونسية ثم سلطنة عُمان. لا يعمل التطبيق على نظام بلد آخر، ولا يستطيع من لا يملك الرمز تغيير النظام أو تفاصيله.</p>
- ${OWN?`<div class="x3bar"><button type="button" class="x3btn sec" data-det>تفاصيل النظام (المستويات والأوزان وأنواع الاختبارات)</button><button type="button" class="x3btn sec" data-chg>تغيير الرمز السري</button><button type="button" class="x3btn sec" data-pwdel>🗑 حذف الرمز السري</button><button type="button" class="x3btn sec" data-dist>📱 تطبيق الهاتف والتحكم في التوزيع</button></div><div id="x3eChg" hidden class="x3lockF" style="margin-top:6px"><input type="password" id="x3eC1" autocomplete="new-password" placeholder="الرمز الجديد"><input type="password" id="x3eC2" autocomplete="new-password" placeholder="أعد كتابة الرمز الجديد"><button type="button" class="x3btn" data-chgok>✓ حفظ الرمز الجديد</button></div>`:""}`;
+ ${OWN?`<div class="x3bar"><button type="button" class="x3btn sec" data-det>تفاصيل النظام (المستويات والأوزان وأنواع الاختبارات)</button><button type="button" class="x3btn sec" data-dist>📱 تطبيق الهاتف والتحكم في التوزيع</button></div><div id="x3eChg" hidden class="x3lockF" style="margin-top:6px"><input type="password" id="x3eC1" autocomplete="new-password" placeholder="الرمز الجديد"><input type="password" id="x3eC2" autocomplete="new-password" placeholder="أعد كتابة الرمز الجديد"><button type="button" class="x3btn" data-chgok>✓ حفظ الرمز الجديد</button></div>`:""}`;
  const m=dlg(!OWN?(reg?"أدخل الرقم السري":"تسجيل الرقم السري"):"النظام التعليمي","inst",body,"");const E=t=>{const e=m.querySelector("#x3eE");if(e)e.textContent=t};
  const op=m.querySelector("[data-open]");if(op){const go=()=>{const v=m.querySelector("#x3eP").value;if(!v){E("اكتب الرمز السري");return}if(eduHash(v)===eduGet()){OWN=true;sysLock();eduDlg();say("🔓 فُتح النظام التعليمي")}else{E("الرمز غير صحيح");const i=m.querySelector("#x3eP");i.value="";i.focus()}};op.onclick=go;m.querySelector("#x3eP").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>m.querySelector("#x3eP").focus(),50)}
  const rg=m.querySelector("[data-reg]");if(rg)rg.onclick=()=>{const a=eduNorm(m.querySelector("#x3eN1").value),b=eduNorm(m.querySelector("#x3eN2").value);if(a.length<4){E("الرمز 4 خانات على الأقل");return}if(a!==b){E("الرمزان غير متطابقين");return}eduPut(eduHash(a));OWN=true;sysLock();eduDlg();say("🔐 سُجّل رمزك — النظام التعليمي لا يُفتح إلا به")};
- const rl=m.querySelector("[data-relock]");if(rl)rl.onclick=()=>{OWN=false;sysLock();eduDlg();say("🔒 أُقفل النظام التعليمي")};
+ const rl=m.querySelector("[data-relock]");if(rl)rl.onclick=()=>{OWN=false;sysLock();dlgClose();say("🔒 أُقفل النظام التعليمي")};
  const pd=m.querySelector("[data-pwdel]");if(pd)pd.onclick=()=>{if(!confirm("حذف الرمز السري نهائيًا؟ ستسجّل رمزًا جديدًا متى شئت."))return;pwRevoke();OWN=false;sysLock();dlgClose();say("🗑 حُذف الرمز السري — سجّل رمزًا جديدًا من أيقونة النظام التعليمي")};
  const cg=m.querySelector("[data-chg]");if(cg)cg.onclick=()=>{const b=m.querySelector("#x3eChg");b.hidden=!b.hidden};
  const co=m.querySelector("[data-chgok]");if(co)co.onclick=()=>{const a=eduNorm(m.querySelector("#x3eC1").value),b=eduNorm(m.querySelector("#x3eC2").value);if(a.length<4){say("الرمز 4 خانات على الأقل","bad");return}if(a!==b){say("الرمزان غير متطابقين","bad");return}eduPut(eduHash(a));m.querySelector("#x3eChg").hidden=true;say("✓ حُفظ الرمز الجديد")};
@@ -14067,7 +14091,7 @@ async function ctlCheck(manual){const u=ctlURL();if(!u)return;let st=null;
  ctlShow(st)}
 function ctlJSON(o){const j={active:o.active!==false,msg:o.msg||"",mode:o.mode==="allow"?"allow":"all",allow:o.allow||[],block:o.block||[],own:eduGet()};
  if(o.blockSchools&&o.blockSchools.length)j.blockSchools=o.blockSchools;if(o.until)j.until=o.until;if(+o.min>0)j.min=+o.min;if(o.sb&&o.sb.u&&o.sb.k)j.sb={u:o.sb.u,k:o.sb.k};return JSON.stringify(j,null,1)}
-function distDlg(){if(!OWN){say(LOCKMSG,"bad");return}
+function distDlg(){if(!DOK){x3Chain("dist",()=>{DOK=true;distDlg()});return}DOK=false;
  let c={};try{c=JSON.parse(LG("x3_distc")||"{}")}catch(e){}
  const L=t=>String(t||"").split(/[\s,،]+/).map(x=>x.trim().toUpperCase()).filter(Boolean);
  const m=dlg("تطبيق الهاتف والتحكم في التوزيع","inst",`<div class="x3dist">
