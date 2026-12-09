@@ -1,5 +1,5 @@
 /* منصّة تحليل الاختبارات v110 — يعمل دون إنترنت بعد أول فتح (عند الاستضافة على https) */
-const C="exam-platform-v113";
+const C="exam-platform-v115";
 const CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
 const LIBS=["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE).catch(()=>{}).then(()=>Promise.all(LIBS.map(u=>fetch(u,{mode:"no-cors"}).then(r=>c.put(u,r)).catch(()=>{}))))).then(()=>self.skipWaiting()))});
