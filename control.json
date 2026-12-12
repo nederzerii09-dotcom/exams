@@ -1,8 +1,7 @@
 {
- "active": true,
- "msg": "",
- "mode": "all",
- "allow": [],
- "block": [],
- "own": ""
+  "mode": "all",
+  "active": true,
+  "allow": [],
+  "block": [],
+  "msg": ""
 }

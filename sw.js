@@ -1,10 +1,8 @@
-/* منصّة تحليل الاختبارات v110 — يعمل دون إنترنت بعد أول فتح (عند الاستضافة على https) */
-const C="exam-platform-v115";
-const CORE=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
-const LIBS=["https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js","https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE).catch(()=>{}).then(()=>Promise.all(LIBS.map(u=>fetch(u,{mode:"no-cors"}).then(r=>c.put(u,r)).catch(()=>{}))))).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener("fetch",e=>{const q=e.request;if(q.method!=="GET")return;const u=q.url;
- if(/control\.json|raw\.githubusercontent|gist\.githubusercontent|pollinations|supabase\.co/.test(u))return;
- if(/cdnjs\.cloudflare|cdn\.jsdelivr|unpkg\.com|fonts\.(googleapis|gstatic)/.test(u)){e.respondWith(caches.open(C).then(c=>c.match(q).then(m=>m||fetch(q).then(r=>{c.put(q,r.clone()).catch(()=>{});return r}))));return}
- e.respondWith(fetch(q).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(q,cp)).catch(()=>{});return r}).catch(()=>caches.match(q).then(m=>m||caches.match("./index.html"))))});
+/* منصّة تحليل الاختبارات — عامل الخدمة (v117): يعمل التطبيق دون اتصال، وملف التحكم يُقرأ من الشبكة دائمًا */
+const C="exam-platform-v118",A=["./","./index.html","./manifest.json","./icon-192.png","./icon-512.png"];
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&/^exam-platform/.test(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
+ if(/control\.json$/.test(u.pathname)){e.respondWith(fetch(e.request,{cache:"no-store"}).catch(()=>caches.match(e.request)));return}
+ if(u.origin!==location.origin)return;
+ e.respondWith(fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match("./index.html"))))});
