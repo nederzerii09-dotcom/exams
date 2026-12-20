@@ -1,16 +1,26 @@
 {
-  "name": "منصّة تحليل الاختبارات والنتائج",
-  "short_name": "تحليل",
-  "description": "تحليل أوراق الاختبارات ورصد الدرجات والفجوات والخطط العلاجية — يعمل داخل المتصفح بلا خادم.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0f6b5c",
-  "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
-  ]
+ "name": "تحليل الاختبارات",
+ "short_name": "تحليل الاختبارات",
+ "lang": "ar",
+ "dir": "rtl",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1e1b4b",
+ "theme_color": "#312e81",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
 }
