@@ -16,7 +16,7 @@
   ════════════════════════════════════════════════════════════════
 -->
 <html lang="ar" dir="rtl" translate="no" class="notranslate">
-<head><script id="x3sync">window.X3_SYNC={backend:"gist",app:"exam"};
+<head><script id="x3sync">window.X3_SYNC={backend:"gist",app:"exam",build:"v153.1220-0123"};
 /* ===== v153 · مزامنة بيانات المعلم بين أجهزته (السحابة) =====
    كل ما يحفظه التطبيق في المتصفح (localStorage) يُرفع إلى حساب المعلم ويصل إلى أي جهاز يدخل منه بالحساب نفسه.
    - نسخة بيان (Firebase): الحساب = رقم المعلم + كلمة مروره (حساب Firebase يُنشأ تلقائيًا أول مرة).
@@ -31,8 +31,42 @@ var J=function(k,d){try{var v=JSON.parse(G(k)||"null");return v==null?d:v}catch(
 var CF=W.X3_SYNC||{};
 var MODE=CF.backend==="gist"?"gist":"fb";
 /* مفاتيح خاصة بالجهاز لا تُرفع */
-var EX=/^(x3sync_|x3fb_ses$|x3fb_cfg$|x3_iid$|x3_ownDev$|x3_gn$|x3_gp$|x3_ctl$|x3_ctlmsg$|x3_pwRev$|x3_ogf$|x3errlog$|wipe17$|lastBackup$|firebase:|x3_distc$|debug)/;
+var EX=/^(x3sync_|x3fb_ses$|x3fb_cfg$|x3_iid$|x3_ownDev$|x3_gn$|x3_gp$|x3_ctl$|x3_ctlmsg$|x3_pwRev$|x3_ogf$|x3_cloudOK$|x3errlog$|wipe17$|lastBackup$|firebase:|x3_distc$|debug)/;
 var dirty=J("x3sync_dirty",{}),frozen=null,muted=0;
+/* بدء نظيف: على جهاز مربوط بالسحابة تظهر شاشة بدء محايدة قصيرة حتى تصل آخر البيانات، فلا تظهر واجهة ثم تتبدّل */
+var bootLinked=false,bootHide=false;try{bootLinked=MODE==="fb"?!!J("x3fb_ses",null):!!(G("x3sync_gh")&&G("x3sync_gid"));bootHide=navigator.onLine!==false&&/^https?:$/.test(location.protocol)}catch(e){}
+var holdN=0;function hold(){holdN++}function release(){holdN--;if(holdN<=0)reveal()}
+function splashOn(){try{D.documentElement.classList.add("x3boot");var st=D.createElement("style");st.id="x3bootC";st.textContent='html.x3boot body{visibility:hidden!important}#x3splash{position:fixed;inset:0;z-index:2147483647;background:#f3efe6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:800 20px "Times New Roman",Times,serif;color:#1f3a5f;direction:rtl}#x3splash i{width:34px;height:34px;border:3px solid #c7d2e0;border-top-color:#1f3a5f;border-radius:50%;animation:x3sp .9s linear infinite}@keyframes x3sp{to{transform:rotate(360deg)}}';(D.head||D.documentElement).appendChild(st);
+  var sp=D.createElement("div");sp.id="x3splash";sp.innerHTML='<i></i><span>جارٍ فتح بياناتك…</span>';D.documentElement.appendChild(sp);
+  /* التطبيق يعيد كتابة أصناف الصفحة عند بدئه: تبقى شاشة البدء ثابتة حتى تنتهي الفحوص */
+  var t0=0;if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){t0=Date.now()});else t0=Date.now();splashT=setInterval(function(){if(t0&&Date.now()-t0>(W.__x3upd?9000:4500)){reveal();return}if(!D.documentElement.classList.contains("x3boot"))D.documentElement.classList.add("x3boot");if(!D.getElementById("x3splash"))(D.body||D.documentElement).appendChild(sp);if(!D.getElementById("x3bootC"))(D.head||D.documentElement).appendChild(st)},60)}catch(e){}}
+var splashT=null;
+function reveal(){try{if(splashT){clearInterval(splashT);splashT=null}D.documentElement.classList.remove("x3boot");var sp=D.getElementById("x3splash");if(sp)sp.remove()}catch(e){}}
+/* بعد «إغلاق»: شاشة دخول كاملة لا تُغلق إلا بالاسم وكلمة المرور (أو رمز المالك)، على كل جهاز */
+var LOCKED=false;try{LOCKED=MODE==="fb"&&G("x3sync_locked")==="1"}catch(e){}
+function lockOn(){try{D.documentElement.classList.add("x3locked");var st=D.createElement("style");st.id="x3lkC";st.textContent='html.x3locked body{visibility:hidden!important}#x3lk{position:fixed;inset:0;z-index:2147483647;background:#f3efe6;display:flex;align-items:center;justify-content:center;direction:rtl;font-family:"Times New Roman",Times,serif}#x3lk .bx{background:#fff;border:1px solid #d6cfbd;border-radius:14px;box-shadow:0 10px 30px #0002;padding:22px 22px 16px;width:min(360px,90vw);text-align:center}#x3lk h2{margin:0 0 4px;font-size:22px;color:#1f3a5f}#x3lk p{margin:0 0 12px;color:#475569;font-size:14px}#x3lk input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1.5px solid #94a3b8;border-radius:9px;font:700 16px "Times New Roman",serif}#x3lk button{width:100%;margin-top:8px;padding:10px;border:0;border-radius:9px;background:#1f3a5f;color:#fff;font:800 16px "Times New Roman",serif;cursor:pointer}#x3lk .e{color:#b91c1c;min-height:1.3em;font-weight:700;font-size:14px;margin:6px 0 0}#x3lk a{display:inline-block;margin-top:10px;color:#1f3a5f;font-size:13px;cursor:pointer;text-decoration:underline}';(D.head||D.documentElement).appendChild(st);
+ var o=D.createElement("div");o.id="x3lk";o.dataset.x3k="1";o.innerHTML='<form class="bx" autocomplete="on"><h2>🔒 بيان</h2><p>التطبيق مغلق. ادخل برقمك أو اسمك وكلمة المرور.</p><input id="x3lkN" placeholder="رقم المعلم أو الاسم" autocomplete="username"><input id="x3lkP" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password"><input id="x3lkO" type="password" dir="ltr" placeholder="رمز المالك" style="display:none" autocomplete="off"><button type="submit" id="x3lkB">دخول</button><p class="e" id="x3lkE"></p><a id="x3lkA">دخول المالك</a></form>';D.documentElement.appendChild(o);
+ var f=o.querySelector("form"),E2=function(t){o.querySelector("#x3lkE").textContent=t},own=false;
+ o.querySelector("#x3lkA").onclick=function(){own=!own;o.querySelector("#x3lkO").style.display=own?"block":"none";o.querySelector("#x3lkN").style.display=own?"none":"block";o.querySelector("#x3lkP").style.display=own?"none":"block";this.textContent=own?"دخول المعلم":"دخول المالك";E2("")};
+ f.onsubmit=async function(ev){ev.preventDefault();var bt=o.querySelector("#x3lkB");E2("");
+  if(own){var c=o.querySelector("#x3lkO").value.trim();var O=W.x3Own;if(c&&O&&O.hash(c)===O.get()){S("x3_ownDev",O.get());S("x3sync_locked",null);location.reload()}else E2("رمز المالك غير صحيح");return}
+  var n=o.querySelector("#x3lkN").value.trim(),p=o.querySelector("#x3lkP").value.trim();if(!n||!p){E2("اكتب الرقم أو الاسم وكلمة المرور");return}
+  bt.disabled=true;bt.textContent="…";var h=null;try{h=W.x3Own&&W.x3Own.unH?W.x3Own.unH(n,p):null}catch(e){}
+  var ctl=J("x3_ctl",{})||{},isT=!!(h&&Array.isArray(ctl.users)&&ctl.users.indexOf(h)>=0),isC=false;
+  if(!isT){if(navigator.onLine===false){bt.disabled=false;bt.textContent="دخول";E2("لا يوجد اتصال بالإنترنت");return}isC=await cloudCheck(n,p)}
+  if(!isT&&!isC){bt.disabled=false;bt.textContent="دخول";E2("الرقم أو كلمة المرور غير صحيحة");o.querySelector("#x3lkP").value="";return}
+  S("x3_gn",n);S("x3_gp",p);if(isC&&h)S("x3_cloudOK",h);if(!G("x3_school"))S("x3_school","BAYAN");S("x3sync_locked",null);
+  o.querySelector("p").textContent="جارٍ فتح بياناتك…";try{await login(n,p)}catch(e){}location.reload()}}catch(e){}}
+/* جهاز لم يُكمل الربط بالسحابة بعد: لا تظهر شاشة «المعطيات» حتى يُعرف هل للحساب بيانات في السحابة */
+try{if(MODE==="fb"&&fbCfg()&&!G("x3sync_acct")){css();waitCloud(true)}}catch(e){}
+if(LOCKED){lockOn();setInterval(function(){if(G("x3sync_locked")!=="1")return;if(!D.documentElement.classList.contains("x3locked"))D.documentElement.classList.add("x3locked");var o=D.getElementById("x3lk");if(o&&o.parentNode!==D.documentElement&&o.parentNode!==D.body)D.documentElement.appendChild(o)},80)}
+else if(bootHide){splashOn();hold();if(bootLinked)hold();
+ /* تحديث لا يُفوَّت: يُقرأ رقم الإصدار من الموقع مباشرة؛ إن كان أحدث يُحدَّث التطبيق مرة واحدة خلف شاشة البدء */
+ (function(){var done=false,fin=function(){if(!done){done=true;release()}};setTimeout(fin,2500);
+  try{fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+   var v=j&&j.v;if(v&&CF.build&&v!==CF.build&&sessionStorage.getItem("x3sync_upd")!==v){sessionStorage.setItem("x3sync_upd",v);done=true;
+    W.__x3upd=1;var go=function(){location.replace(location.pathname+"?v="+encodeURIComponent(v)+location.hash)};
+    try{caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(go,go)}catch(e){go()}}else fin()}).catch(fin)}catch(e){fin()}})()}
 function saveDirty(){S("x3sync_dirty",JSON.stringify(dirty))}
 try{var PD=JSON.parse(sessionStorage.getItem("x3sync_pend")||"null");sessionStorage.removeItem("x3sync_pend");
  if(PD&&Date.now()-PD.at<300000){Object.keys(PD.v||{}).forEach(function(k){if(dirty[k]&&dirty[k]>PD.at)return;S(k,PD.v[k]);if(PD.mk===1||(PD.mk&&PD.mk.indexOf&&PD.mk.indexOf(k)>=0))dirty[k]=Date.now();else delete dirty[k]});(PD.d||[]).forEach(function(k){if(dirty[k]&&dirty[k]>PD.at)return;S(k,null);delete dirty[k]});saveDirty()}}catch(e){}
@@ -214,7 +248,7 @@ async function pull(opts){opts=opts||{};var R=await B.getIndex(),idx=R.idx||{},a
   if(!rKeys.length){/* السحابة فارغة: يُرفع ما في الجهاز */
    var now=Date.now();Object.keys(loc).forEach(function(k){dirty[k]=now});saveDirty();setKnown({});S("x3sync_acct",acct);await push(true);return{pushed:true}}
   var core=pick(idx,["proj","xt_gb"].filter(function(k){return idx[k]&&!idx[k].d}));var rc=await B.getValues(core);var remR=richness(function(k){return rc[k]});
-  if(locR.score===0||remR.score>=locR.score){/* السحابة أغنى أو الجهاز فارغ: تُؤخذ بيانات السحابة، ويُرفع ما ليس فيها */
+  if(locR.score===0||remR.score>0||remR.score>=locR.score){/* بيانات السحابة تُقدَّم دائمًا متى وُجدت؛ ما في الجهاز يُحفظ نسخة احتياطية ولا يكتب فوقها *//* السحابة أغنى أو الجهاز فارغ: تُؤخذ بيانات السحابة، ويُرفع ما ليس فيها */
    if(locR.score>0)await backup("device",loc);
    var vals2=await B.getValues(pick(idx,rKeys));
    var now2=Date.now();dirty={};Object.keys(loc).forEach(function(k){if(!(k in vals2)&&!idx[k])dirty[k]=now2});saveDirty();setKnown(idx);S("x3sync_acct",acct);S("x3sync_at",String(Date.now()));
@@ -296,7 +330,7 @@ function errTxt(e){var m=String((e&&e.message)||e||"");
  if(/TOO_MANY_ATTEMPTS/.test(m))return"محاولات كثيرة — انتظر دقائق ثم أعد المحاولة.";
  if(/offline/.test(m))return"لا يوجد اتصال بالإنترنت.";return m}
 async function panel(){css();var m=D.getElementById("x3syM");if(m)m.remove();m=D.createElement("div");m.id="x3syM";D.body.appendChild(m);
- var close=function(){m.remove()};m.addEventListener("click",function(e){if(e.target===m)close()});
+ var close=function(){m.remove();if(!B.ready())waitCloud(false)};m.addEventListener("click",function(e){if(e.target===m)close()});
  var head='<h3><span>☁ مزامنة بياناتك بين أجهزتك</span><button type="button" class="x" data-x title="إغلاق">✕</button></h3>';
  var draw=function(h){m.innerHTML='<div class="p">'+head+h+'</div>';m.querySelector("[data-x]").onclick=close};
  if(!B.ready()){
@@ -312,7 +346,7 @@ async function panel(){css();var m=D.getElementById("x3syM");if(m)m.remove();m=D
    try{await GH.login(t);await first();close()}catch(e){m.querySelector("#sE").textContent=errTxt(e);this.disabled=false}};return}
  var L=await listBak();
  var SC=schoolOf();draw('<div class="k"><span>الحساب</span><b dir="ltr">'+E(B.label()||"—")+'</b><span>المدرسة</span><b>'+E(SC.name||"—")+(SC.code?' <small dir="ltr">('+E(SC.code)+')</small>':"")+'</b><span>الحالة</span><b>'+E(TXT[st.s]||"")+(st.msg&&st.s!=="ok"?' — <span class="e">'+E(errTxt(st.last||st.msg))+'</span>':"")+'</b><span>آخر مزامنة</span><b>'+(st.at?new Date(st.at).toLocaleString("ar"):"—")+'</b><span>بانتظار الإرسال</span><b>'+Object.keys(dirty).length+'</b></div>'+
-  '<p class="n">كل ما تحفظه يُرسل تلقائيًا خلال ثوانٍ، ويصل إلى أجهزتك الأخرى عند فتحها أو خلال دقيقة إن كانت مفتوحة. إن انقطع الإنترنت يستمر العمل ويُرسل لاحقًا.</p>'+
+  '<p class="n" style="opacity:.75">الإصدار: '+E(CF.build||"v153")+'</p><p class="n">كل ما تحفظه يُرسل تلقائيًا خلال ثوانٍ، ويصل إلى أجهزتك الأخرى عند فتحها أو خلال دقيقة إن كانت مفتوحة. إن انقطع الإنترنت يستمر العمل ويُرسل لاحقًا.</p>'+
   '<div><button type="button" class="b g" id="sNow">مزامنة الآن</button>'+(MODE==="fb"&&W.x3FB?'<button type="button" class="b" id="sCo">عدة معلمين على اختبار واحد</button>':"")+'<button type="button" class="b r" id="sOut">'+(MODE==="fb"?"خروج (قفل التطبيق)":"فصل المزامنة")+'</button></div>'+
   (L.length?'<label>نسخ احتياطية محفوظة في هذا الجهاز قبل كل استبدال</label><table><thead><tr><th>الوقت</th><th>المصدر</th><th>الصفوف</th><th>الطلاب</th><th>الدرجات</th><th></th></tr></thead><tbody>'+L.map(function(b,i){return'<tr><td>'+new Date(b.at).toLocaleString("ar")+'</td><td>'+(b.kind==="cloud"?"السحابة":"هذا الجهاز")+'</td><td>'+b.cnt.cls+'</td><td>'+b.cnt.stu+'</td><td>'+b.cnt.marks+'</td><td><button type="button" class="b s" data-rb="'+i+'">استرجاع</button></td></tr>'}).join("")+'</tbody></table>':""));
  m.querySelector("#sNow").onclick=async function(){this.disabled=true;await run("pull");close();setTimeout(panel,50)};
@@ -329,7 +363,7 @@ function cloudErr(e){waitCloud(false);css();var o=D.getElementById("x3syO");if(!
 async function first(){waitCloud(true);overlay("جارٍ مزامنة بياناتك…");var r=null;try{r=await pull({});if(!(r&&r.reload)&&Object.keys(dirty).length)await push();status("ok")}catch(e){status(e.off?"net":e.code==="rules"?"rules":e.code==="auth"?"auth":"net",e.message);throw e}finally{if(!(r&&r.reload)){overlay(null);waitCloud(false)}}}
 async function login(n,p){if(MODE!=="fb")throw err("—");await FB.login(n,p);try{S("x3_school",G("x3_school")||"BAYAN")}catch(e){}chip();await first();return true}
 /* يُستدعى من شاشة الدخول بعد قبول الرقم وكلمة المرور */
-function onLock(n,p){if(MODE!=="fb"||!fbCfg())return;var s=FB.ses();if(s&&s.num===normN(n)){run("pull");return}
+function onLock(n,p){if(MODE!=="fb"||!fbCfg())return;var s=FB.ses();if(s&&s.num===normN(n)){if(G("x3sync_acct")!==B.acct())first().catch(function(e){cloudErr(e)});else run("pull");return}
  var other=G("x3sync_acct")&&G("x3sync_num")&&G("x3sync_num")!==normN(n);
  waitCloud(true);overlay("جارٍ فتح بياناتك من السحابة…");
  login(n,p).catch(function(e){if(other){blockOther(n,p,e);return}overlay(null);status(e.code==="pw"?"auth":"net",errTxt(e));chip();cloudErr(e)})}
@@ -342,20 +376,35 @@ function blockOther(n,p,e){css();var o=D.getElementById("x3syO");if(!o){o=D.crea
 async function signOut(){overlay("جارٍ حفظ بياناتك في السحابة ثم الخروج…");
  try{if(B.ready()&&Object.keys(dirty).length)await push()}catch(e){}
  var left=Object.keys(dirty).length;
- if(MODE==="fb"){FB.logout()}S("x3_gn",null);S("x3_gp",null);
+ if(MODE==="fb"){FB.logout();S("x3_ownDev",null);S("x3sync_locked","1")}S("x3_gn",null);S("x3_gp",null);S("x3_cloudOK",null);try{sessionStorage.removeItem("x3sync_nudged")}catch(e){}
  overlay(left?"خرجت. لم تُرسل آخر تعديلاتك لعدم وجود اتصال؛ تبقى محفوظة في هذا الجهاز وتُرسل عند دخولك القادم.":"خرجت من التطبيق. ادخل برقمك وكلمة مرورك.");
  setTimeout(function(){location.reload()},left?2600:900)}
-W.x3Sync={onLock:onLock,signOut:signOut,panel:panel,run:run,state:function(){return{s:st.s,msg:st.msg,at:st.at,dirty:Object.keys(dirty),acct:B.acct(),mode:MODE}},_B:B,_known:function(){return known}};
-function boot(){chip();if(B.ready()){if(G("x3sync_acct")!==B.acct())first().catch(function(){});else run("pull")}
+/* شاشة القفل: حساب السحابة الموجود (رقم أو اسم وكلمة مروره) يفتح التطبيق على أي جهاز، دون إنشاء حساب جديد */
+async function cloudCheck(n,p){if(MODE!=="fb"||!fbCfg())return false;try{var j=await FB.auth("signInWithPassword",{email:FB.email(n),password:FB.pass(p)});
+  FB.setSes({idToken:j.idToken,refresh:j.refreshToken,uid:j.localId,email:j.email,num:normN(n),exp:Date.now()+((+j.expiresIn||3600)*1000)});S("x3sync_num",normN(n));chip();return true}catch(e){return false}}
+W.x3Sync={cloudCheck:cloudCheck,onLock:onLock,signOut:signOut,panel:panel,run:run,state:function(){return{s:st.s,msg:st.msg,at:st.at,dirty:Object.keys(dirty),acct:B.acct(),mode:MODE}},_B:B,_known:function(){return known}};
+function boot(){chip();if(LOCKED)return;if(B.ready()){var pr=(G("x3sync_acct")!==B.acct())?first():run("pull");Promise.resolve(pr).catch(function(){}).then(function(){setTimeout(function(){if(!pendingReload&&!sessionStorage.getItem("x3sync_pend")){if(bootHide&&bootLinked)release();else reveal()}},150)})}
  else if(MODE==="fb"&&fbCfg()&&G("x3_gn")&&G("x3_gp")){/* أجهزة دخلت سابقًا: تُربط تلقائيًا بالرقم وكلمة المرور المحفوظين */
   waitCloud(true);login(G("x3_gn"),G("x3_gp")).catch(function(e){overlay(null);status("auth",errTxt(e));cloudErr(e)})}}
+/* زر «إغلاق» ظاهر في الشريط العلوي في كل الشاشات: يحفظ ويرسل ثم تظهر شاشة الدخول */
+function closeBtn(){if(MODE!=="fb"||!fbCfg())return;var put=function(){if(D.getElementById("x3clB"))return;var tb=D.querySelector("header.tb");if(!tb)return;var host=tb.querySelector(".tools")||tb;
+  if(!D.getElementById("x3clC")){var c=D.createElement("style");c.id="x3clC";c.textContent='#x3clB{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;margin-inline:6px;border-radius:8px;border:1px solid #ffffff80;background:#b91c1c;color:#fff;font:700 13px "Times New Roman",Times,serif;cursor:pointer;white-space:nowrap;flex:none;line-height:1.2}#x3clB:hover{background:#991b1b}#x3clB svg{width:14px;height:14px}@media print{#x3clB{display:none!important}}';(D.head||D.documentElement).appendChild(c)}
+  var b=D.createElement("button");b.type="button";b.id="x3clB";b.title="حفظ بياناتك وإرسالها ثم إغلاق التطبيق وطلب الرقم وكلمة المرور";b.dataset.x3k="1";
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>إغلاق</span>';
+  b.onclick=function(){try{if(typeof W.save==="function")W.save(true)}catch(e){}signOut()};host.insertBefore(b,host.firstChild);
+  /* إن كان مكانه في الشريط مخفيًا على هذا الجهاز يظهر ثابتًا أعلى الشاشة */
+  setTimeout(function(){try{var r=b.getBoundingClientRect();if(W.innerWidth>0&&(r.width===0||r.height===0)&&D.body.contains(b)){b.style.cssText="position:fixed;left:10px;bottom:44px;z-index:9001;font-size:12px;padding:4px 10px;box-shadow:0 1px 5px #0003";D.body.appendChild(b)}}catch(e){}},1500)};
+ put();setInterval(put,1500)}
+/* تحديث النسخة المثبّتة: يُطلب أحدث ملف عند كل فتح، وإذا وصلت نسخة جديدة يُعاد التحميل مرة واحدة */
+try{if(navigator.serviceWorker&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()}).catch(function(){});
+ }}catch(e){}
 /* بيان السحابي: إن لم يكن الجهاز مربوطًا بالسحابة (جهاز المالك أو دخول قديم بلا حساب) تُفتح نافذة الربط تلقائيًا بعد شاشة القفل، فلا تبقى البيانات في الجهاز وحده دون علم */
-function nudge(){if(MODE!=="fb"||!fbCfg())return;var n=0;var t=setInterval(function(){n++;if(n>4000){clearInterval(t);return}
+function nudge(){if(MODE!=="fb"||!fbCfg()||LOCKED)return;var n=0;var t=setInterval(function(){n++;if(n>4000){clearInterval(t);return}
   if(B.ready()||st.busy){if(B.ready())clearInterval(t);return}
   if(D.getElementById("x3stop")||D.getElementById("x3syO"))return;
   if(D.getElementById("x3syM"))return;clearInterval(t);try{if(sessionStorage.getItem("x3sync_nudged"))return;sessionStorage.setItem("x3sync_nudged","1")}catch(e){}
   panel().then(function(){var m=D.getElementById("x3syM");if(!m)return;var p=m.querySelector(".p")||m;var bx=D.createElement("p");bx.className="n e";bx.id="x3syNg";bx.textContent="هذا الجهاز غير مربوط بالسحابة بعد، فبياناتك محفوظة فيه وحده. ادخل برقم المعلم وكلمة المرور لتُحفظ في السحابة وتظهر في كل أجهزتك.";var h=p.querySelector("h3");if(h&&h.nextSibling)p.insertBefore(bx,h.nextSibling);else p.insertBefore(bx,p.firstChild)}).catch(function(){})},800)}
-if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(boot,300);setTimeout(nudge,1200)});else{setTimeout(boot,300);setTimeout(nudge,1200)}
+if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",function(){setTimeout(boot,300);setTimeout(nudge,1200);setTimeout(closeBtn,900)});else{setTimeout(boot,300);setTimeout(nudge,1200);setTimeout(closeBtn,900)}
 })();
 </script><script>(function(){try{if(localStorage.getItem('x3_mig120'))return;localStorage.setItem('x3_mig120','1');localStorage.setItem('x3_mig119','1');var g=JSON.parse(localStorage.getItem('xt_gb')||'null');if(g){g.orient='portrait';delete g.orientUser;localStorage.setItem('xt_gb',JSON.stringify(g))}localStorage.setItem('xt_pg','portrait');}catch(e){}})();</script>
 
@@ -8909,7 +8958,7 @@ function b2(m){const tb=$q(m,".anT");
  setTimeout(()=>{const f=$q(m,".anT .miss");if(f)f.focus()},60)}
 /* ===== طبقات الأسئلة: قسم ← سؤال كبير ← بند ===== */
 const X3LAB=["أ","ب","ج","د","هـ","و","ز","ح","ط","ي","ك","ل"];
-function x3LNum(r,k){const L=r.L;if(!L)return"";if(L.nm)return String(L.n==null?"":L.n);if(L.a)return L._n||String(k+1);const q=String(L.q||"").trim(),b=String(L.b||"").trim();return q&&b?q+"-"+b:(q||b)}
+function x3LNum(r,k){const L=r.L;if(!L)return"";if(L.nm)return String(L.n==null?"":L.n);if(L.a)return L._n||String(k+1);const q=String(L.q||"").trim(),b=String(L.b||"").trim();return L.sec&&L._n?L._n:(q&&b?q+b:(q||b))}
 function x3LySecCol(){let c=D.xcols.find(x=>x.n==="القسم");if(!c){c={id:"c"+Date.now().toString(36)+"s",n:"القسم",after:"num"};D.xcols.push(c)}return c}
 function x3LySec(){if(!D.rows.some(r=>r.L&&r.L.s))return;const c=x3LySecCol();let cur="";D.rows.forEach(r=>{if(r.L&&r.L.s)cur=r.L.s;else if(r.L)cur=cur;r.x=r.x||{};if(r.L)r.x[c.id]=r.L.s||cur})}
 function x3Layers(){if(!D.rows.length){toast("أنشئ الجدول أولًا","bad");return}
@@ -9027,16 +9076,20 @@ function x3NumPick(inp){const i=+inp.dataset.i,r=D.rows[i];if(!r)return;
   g.forEach((j,n)=>{const o=D.rows[j];if(o.L){o.L.a=1;o.L.br=L[n]||String(n+1);delete o.L.nm;delete o.L.n}else o.num=lab(q()||"1",L[n]||String(n+1))});try{x3Renum()}catch(e){}unpop();sv();redraw();toast("كل مفردة صارت فرعًا، والأرقام بعدها تتبع تلقائيًا","ok")};
  $q(p,"#npNo").onclick=unpop;paint();setTimeout(()=>{try{$q(p,"#npQ").select()}catch(e){}},50)}
 
-function x3AutoNum(){const cnt={},seq={},sq={};D.rows.forEach(r=>{const L=r.L;if(L&&L.a&&L.q&&!L.nm&&!L.br&&!L.sec){const k=x3LyKey(r);cnt[k]=(cnt[k]||0)+1}});
- let qn=0,prev=null;D.rows.forEach(r=>{const L=r.L;if(!L||!L.a)return;
+function x3AutoNum(){const cnt={},seq={},sq={},bl={},so={},AL=["أ","ب","ج","د","هـ","و","ز","ح","ط","ي","ك","ل","م","ن","س","ع","ف","ص","ق","ر"];D.rows.forEach(r=>{const L=r.L;if(L&&L.a&&L.q&&!L.nm&&!L.br&&!L.sec){const k=x3LyKey(r);cnt[k]=(cnt[k]||0)+1}});
+ let qn=0,prev=null;D.rows.forEach(r=>{const L=r.L;
+ if(L&&!L.a&&!L.nm&&L.sec&&L.q&&L.b){const qk=x3LyKey(r)||"_",k2=qk+"|"+L.sec;so[qk]=so[qk]||[];if(so[qk].indexOf(L.sec)<0)so[qk].push(L.sec);bl[k2]=(bl[k2]||0)+1;L._n=(so[qk].indexOf(L.sec)+1)+(AL[bl[k2]-1]||L.b);return}
+ if(!L||!L.a)return;
  /* داخل فرع مسمّى (أولاً، ثانياً…): ترقيم مستقل يبدأ من 1 في كل فرع، ويتابع بعد أي رقم كتبه المعلم بنفسه (1-أ، 1-ب ثم 2) */
  const sk=L.sec?(x3LyKey(r)||"_")+"|"+L.sec:null;
  if(L.nm){const m=String(L.n||"").match(/^\s*(\d+)/);if(sk){if(m)sq[sk]=+m[1]}else if(m)qn=+m[1];prev=L.br?r:null;return}
- if(sk){if(L.br){L._n=(sq[sk]||1)+"-"+L.br+(L.br2?"-"+L.br2:"");prev=r;return}sq[sk]=(sq[sk]||0)+1;L._n=String(sq[sk]);prev=null;return}
+ if(sk){if(L.br){/* الفروع تقف عند حدود كل قسم (أولاً، ثانياً…) وتبدأ من «أ»؛ والرقم ترتيب القسم: أولاً ← 1أ، 1ب… ثانياً ← 2أ، 2ب… */
+   const qk=x3LyKey(r)||"_";so[qk]=so[qk]||[];if(so[qk].indexOf(L.sec)<0)so[qk].push(L.sec);const ord=sq[sk]||(so[qk].indexOf(L.sec)+1);
+   bl[sk]=(bl[sk]||0)+1;const lt=AL[bl[sk]-1]||L.br;L.br=lt;L._n=ord+lt+(L.br2?"-"+L.br2:"");prev=r;return}sq[sk]=(sq[sk]||0)+1;L._n=String(sq[sk]);prev=null;return}
  if(L.q){const k=x3LyKey(r),qq=String(L.q);
-  if(L.br){L._n=qq+"-"+L.br+(L.br2?"-"+L.br2:"");prev=r;return}
+  if(L.br){L._n=qq+L.br+(L.br2?"-"+L.br2:"");prev=r;return}
   seq[k]=(seq[k]||0)+1;L._n=cnt[k]>1?qq+"-"+seq[k]:qq;prev=null;return}
- if(L.br){if(L.ns||!(prev&&prev.L&&prev.L.br&&x3LyKey(prev)===x3LyKey(r)))qn++;L._n=qn+"-"+L.br+(L.br2?"-"+L.br2:"");prev=r}
+ if(L.br){if(L.ns||!(prev&&prev.L&&prev.L.br&&x3LyKey(prev)===x3LyKey(r)))qn++;L._n=qn+L.br+(L.br2?"-"+L.br2:"");prev=r}
  else{qn++;L._n=String(qn);prev=null}})}
 /* v153: رقم المفردة نصّ حرّ يكتبه المعلم كما يريد (1-أ، 2ب، أولاً-1…) ويبقى كما كتبه */
 function x3SetNum(r,v){v=String(v==null?"":v).trim();r.num=v;if(v){r.L=r.L||{a:1};r.L.a=1;r.L.n=v;r.L.nm=1}else if(r.L){delete r.L.n;delete r.L.nm;if(!r.L.q&&!r.L.br&&!r.L.sec)delete r.L}}
@@ -15622,7 +15675,7 @@ const eduGet=()=>{const h=LG(EHK);if(h)return h;const o="3eecc067bdceb8c84b638f9
 function pwRevoke(){try{const S=SG()||{};const old=[LG(EHK),S.x3eduH,LG("xt_ownH"),S.ownH].filter(Boolean);let rv=[];try{rv=JSON.parse(LG("x3_pwRev")||"[]")}catch(e){}
  LSS("x3_pwRev",JSON.stringify([...new Set(rv.concat(old))].slice(-30)));["x3_eduH","x3_ownDev","xt_ownH","xt_plock","xt_alk","xt_alkd","xt_badc","xt_badu","xt_alc"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
  ["x3eduH","ownH","ownTok"].forEach(k=>{try{delete S[k]}catch(e){}});try{window.secSign&&window.secSign()}catch(e){}try{save(true)}catch(e){}}catch(e){console.warn("pwRevoke",e)}}
-window.x3PwRevoke=pwRevoke;window.x3Own={hash:v=>eduHash(v),get:()=>eduGet(),put:h=>eduPut(h)};
+window.x3PwRevoke=pwRevoke;window.x3Own={hash:v=>eduHash(v),get:()=>eduGet(),put:h=>eduPut(h),unH:(n,p)=>typeof unH==="function"?unH(n,p):null};
 function eduPut(h){LSS(EHK,h);try{setg.x3eduH=h;save(true)}catch(e){}}
 function eduDlg(){if(!OWN){if(window.x3Gate3)window.x3Gate3("edu",()=>{OWN=true;sysLock();eduDlg();say("🔓 فُتح النظام التعليمي")});return}const cur=(()=>{try{return cfg().country}catch(e){return"OM"}})();const reg=!!eduGet();
  const lockBox=OWN?`<div class="x3lockP on"><span class="x3lockI">${ic("unlock","#2f5d3a",1.8)}</span><div><b>النظام التعليمي مفتوح لك الآن</b><small>اختر النظام ثم يعود القفل تلقائيًا عند إغلاق النافذة.</small></div><button type="button" class="x3btn sec" data-relock>🔒 قفل الآن</button></div>`
@@ -27232,6 +27285,45 @@ html body #gbM .cls .ci.x3S-tri .n{font-size:.9rem!important}
 html body #gbM .cls .ci.x3S-cir small,html body #gbM .cls .ci.x3S-tri small{font-size:.68rem!important;line-height:1.25!important;white-space:normal!important;text-align:center!important}
 html body #gbM .cls .ci.x3S-tri .x3rb,html body #gbM .cls .ci.x3S-cir .x3rb,html body #gbM .cls .ci.x3S-cir .x129tg,html body #gbM .cls .ci.x3S-tri .x129tg{font-size:.64rem!important;padding:1px 7px!important;margin-top:2px!important}
 html body #gbM .cls .ci.x3S-tri .x129del{top:auto!important;bottom:62%!important;left:calc(50% - 8px)!important}
+
+/* v153.2: كل أزرار النوافذ أصغر وكلاسيكية بالأشكال والألوان نفسها */
+html body #ixM#ixM .b3,html body #ixM#ixM .b3.big,html body #ixM#ixM label.b3{padding:5px 12px!important;font-size:.84rem!important;min-height:0!important;line-height:1.3!important;border-radius:8px!important;transform:none!important;box-shadow:0 2px 0 #0002!important;gap:6px!important}
+html body #ixM#ixM .b3 .x3cic svg,html body #ixM#ixM .b3 svg{width:15px!important;height:15px!important}
+html body #ixM#ixM .t3.lk{padding:4px 10px!important;min-height:0!important;border-radius:9px!important;gap:2px!important}
+html body #ixM#ixM .t3.lk small{font-size:.7rem!important}
+html body #ixM#ixM .stp button{width:24px!important;height:24px!important;min-width:24px!important;font-size:.9rem!important;line-height:1!important;padding:0!important;border-radius:6px!important;box-shadow:none!important}
+html body #ixM#ixM .stp b{font-size:.98rem!important;min-width:2em!important}
+html body #ixM#ixM .ixCh .ixe{width:30px!important;height:30px!important;font-size:1rem!important}
+html body #gbM#gbM .b3,html body #gbM#gbM .b3.big,html body #gbM#gbM label.b3{padding:5px 12px!important;font-size:.84rem!important;min-height:0!important;line-height:1.3!important;border-radius:8px!important;transform:none!important;box-shadow:0 2px 0 #0002!important;gap:6px!important}
+html body #gbM#gbM .b3 .x3cic svg,html body #gbM#gbM .b3 svg{width:15px!important;height:15px!important}
+html body #gbM#gbM .t3.lk{padding:4px 10px!important;min-height:0!important;border-radius:9px!important;gap:2px!important}
+html body #gbM#gbM .t3.lk small{font-size:.7rem!important}
+html body #gbM#gbM .stp button{width:24px!important;height:24px!important;min-width:24px!important;font-size:.9rem!important;line-height:1!important;padding:0!important;border-radius:6px!important;box-shadow:none!important}
+html body #gbM#gbM .stp b{font-size:.98rem!important;min-width:2em!important}
+html body #gbM#gbM .ixCh .ixe{width:30px!important;height:30px!important;font-size:1rem!important}
+html body #atM#atM .b3,html body #atM#atM .b3.big,html body #atM#atM label.b3{padding:5px 12px!important;font-size:.84rem!important;min-height:0!important;line-height:1.3!important;border-radius:8px!important;transform:none!important;box-shadow:0 2px 0 #0002!important;gap:6px!important}
+html body #atM#atM .b3 .x3cic svg,html body #atM#atM .b3 svg{width:15px!important;height:15px!important}
+html body #atM#atM .t3.lk{padding:4px 10px!important;min-height:0!important;border-radius:9px!important;gap:2px!important}
+html body #atM#atM .t3.lk small{font-size:.7rem!important}
+html body #atM#atM .stp button{width:24px!important;height:24px!important;min-width:24px!important;font-size:.9rem!important;line-height:1!important;padding:0!important;border-radius:6px!important;box-shadow:none!important}
+html body #atM#atM .stp b{font-size:.98rem!important;min-width:2em!important}
+html body #atM#atM .ixCh .ixe{width:30px!important;height:30px!important;font-size:1rem!important}
+html body #rfM#rfM .b3,html body #rfM#rfM .b3.big,html body #rfM#rfM label.b3{padding:5px 12px!important;font-size:.84rem!important;min-height:0!important;line-height:1.3!important;border-radius:8px!important;transform:none!important;box-shadow:0 2px 0 #0002!important;gap:6px!important}
+html body #rfM#rfM .b3 .x3cic svg,html body #rfM#rfM .b3 svg{width:15px!important;height:15px!important}
+html body #rfM#rfM .t3.lk{padding:4px 10px!important;min-height:0!important;border-radius:9px!important;gap:2px!important}
+html body #rfM#rfM .t3.lk small{font-size:.7rem!important}
+html body #rfM#rfM .stp button{width:24px!important;height:24px!important;min-width:24px!important;font-size:.9rem!important;line-height:1!important;padding:0!important;border-radius:6px!important;box-shadow:none!important}
+html body #rfM#rfM .stp b{font-size:.98rem!important;min-width:2em!important}
+html body #rfM#rfM .ixCh .ixe{width:30px!important;height:30px!important;font-size:1rem!important}
+html body #dmM#dmM .b3,html body #dmM#dmM .b3.big,html body #dmM#dmM label.b3{padding:5px 12px!important;font-size:.84rem!important;min-height:0!important;line-height:1.3!important;border-radius:8px!important;transform:none!important;box-shadow:0 2px 0 #0002!important;gap:6px!important}
+html body #dmM#dmM .b3 .x3cic svg,html body #dmM#dmM .b3 svg{width:15px!important;height:15px!important}
+html body #dmM#dmM .t3.lk{padding:4px 10px!important;min-height:0!important;border-radius:9px!important;gap:2px!important}
+html body #dmM#dmM .t3.lk small{font-size:.7rem!important}
+html body #dmM#dmM .stp button{width:24px!important;height:24px!important;min-width:24px!important;font-size:.9rem!important;line-height:1!important;padding:0!important;border-radius:6px!important;box-shadow:none!important}
+html body #dmM#dmM .stp b{font-size:.98rem!important;min-width:2em!important}
+html body #dmM#dmM .ixCh .ixe{width:30px!important;height:30px!important;font-size:1rem!important}
+/* v153.3: الهاتف — معاينة ترويسة التقرير تظهر كاملة داخل الشاشة، ولا يخرج شيء عن العرض */
+@media (max-width:760px){html body #obM .wzPvB{overflow:hidden!important}html body #obM .wzPvB .paper{zoom:.44;max-width:none!important}html body #obM .obCols{grid-template-columns:1fr!important}html body #obM .obB{overflow-x:hidden!important}html body #obM .x3wSteps{margin-top:4px!important}}
 </style>
 <style id="x3ghlogo">#xRail .rb img{animation:x3lgSpin 9s linear infinite;will-change:transform;backface-visibility:visible}@keyframes x3lgSpin{from{transform:perspective(320px) rotateY(0deg)}to{transform:perspective(320px) rotateY(360deg)}}@media (prefers-reduced-motion:reduce){#xRail .rb img{animation:none}}</style>
 </body>
