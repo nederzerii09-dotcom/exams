@@ -1,6 +1,6 @@
 /* v154 — التطبيق من ذاكرة الجهاز أولًا (يفتح فورًا ويوفّر حصة الاستضافة)، والتحديث يصل عبر version.json:
    عند صدور إصدار جديد يمسح التطبيق الذاكرة ويحمّل النسخة الجديدة مرة واحدة. */
-const C="app-v171.1225-2100";
+const C="app-v172.1226-0400";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./","./index.html"]).catch(()=>{})))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{const q=e.request;let u;try{u=new URL(q.url)}catch(_){return}
